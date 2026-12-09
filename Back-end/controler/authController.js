@@ -1,5 +1,5 @@
 const { verifyEmail } = require("../utilis/emailSender");
-const {ForgotPasswordEmail} = require("../utilis/emailSender");
+const { ForgotPasswordEmail } = require("../utilis/emailSender");
 
 const registationController = async (req, res) => {
     const { name, email, password, confirmPassword } = req.body;
@@ -50,8 +50,8 @@ const registationController = async (req, res) => {
 
 const verifyEmailController = async (req, res) => {
     const { token } = req.params;
-    jwt.verify(token,  process.env.JWT_SECRET,async (err,decoded)=>{
-        if(err){
+    jwt.verify(token, process.env.JWT_SECRET, async (err, decoded) => {
+        if (err) {
             return res.json({
                 success: false,
                 message: "Invalid token"
@@ -62,8 +62,8 @@ const verifyEmailController = async (req, res) => {
             message: "Email verified successfully",
         });
         let userId = decoded.id;
-        let existingUser = await User.findOne({userId : userId});
-        if(!existingUser){
+        let existingUser = await User.findOne({ userId: userId });
+        if (!existingUser) {
             return res.json({
                 success: false,
                 message: "User not found"
@@ -82,78 +82,81 @@ const verifyEmailController = async (req, res) => {
 const logInController = async (req, res) => {
     const { email, password } = req.body;
 
-      let existingUser = await User.findOne({ email: email });
-        if(!existingUser){
-            return res.json({
-                success: false,
-                message: "User not found"
-            });
-        }
-       if(existingUser.password !== password){
-            return res.json({
-                success: false,
-                message: "Invalid password"
-            });
-        }
-
-        let passwordMatch = bcrypt.compareSync(password, 10);
-
-        if(!passwordMatch){
-            return res.json({
-                success: false,
-                message: "Invalid password"
-            });
-        }
-
-        
-        res.json({
-            success: true,
-            message: "Login successful",
-            user: existingUser
+    let existingUser = await User.findOne({ email: email });
+    if (!existingUser) {
+        return res.json({
+            success: false,
+            message: "User not found"
         });
+    }
+    if (existingUser.password !== password) {
+        return res.json({
+            success: false,
+            message: "Invalid password"
+        });
+    }
 
-        let token = jwt.sign({
-            id: existingUser._id,
-        }, process.env.JWT_SECRET, { expiresIn: '1d' });
+    let passwordMatch = bcrypt.compareSync(password, 10);
 
-        res.json({
-            success: true,
-            message: "Login successful",
-            token: token
-        })
+    if (!passwordMatch) {
+        return res.json({
+            success: false,
+            message: "Invalid password"
+        });
+    }
+
+    let token = jwt.Sign({
+        id: existingUser._id,
+        email: existingUser.email,
+        role: existingUser.role
+    }, process.env.JWT_SECRET, { expiresIn: '7d' })
+
+    res.json({
+        success: true,
+        message: "Login successful",
+        user: existingUser
+    });
+
+   
+
+    res.json({
+        success: true,
+        message: "Login successful",
+        acccestoken: token
+    })
 }
 
 const ForgotPasswordController = async (req, res) => {
-    const {email } = req.body;
+    const { email } = req.body;
 
-     let existingUser = await User.findOne({ email: email });
+    let existingUser = await User.findOne({ email: email });
 
-        if(!email){
-            return res.json({
-                success: false,
-                message: "Please provide an email"
-            });
-        }
-        if(!existingUser){
-            return res.json({
-                success: false,
-                message: "User not found"
-            });
-        }
-        
-
-        let token = jwt.sign({
-            id: existingUser._id,
-        }, process.env.JWT_SECRET, { expiresIn: '15m' });
+    if (!email) {
+        return res.json({
+            success: false,
+            message: "Please provide an email"
+        });
+    }
+    if (!existingUser) {
+        return res.json({
+            success: false,
+            message: "User not found"
+        });
+    }
 
 
+    let token = jwt.sign({
+        id: existingUser._id,
+    }, process.env.JWT_SECRET, { expiresIn: '15m' });
 
-        await ForgotPasswordEmail(existingUser.email, token);
 
-        res.json({
-            success: true,
-            message: "Password reset email sent successfully",
-        } )
+
+    await ForgotPasswordEmail(existingUser.email, token);
+
+    res.json({
+        success: true,
+        message: "Password reset email sent successfully",
+    })
 
 }
 
@@ -161,14 +164,14 @@ const resetPasswordController = async (req, res) => {
     const { token } = req.params;
     const { newPassword, confirmNewPassword } = req.body;
 
-    if(!newPassword || !confirmNewPassword){
+    if (!newPassword || !confirmNewPassword) {
         return res.json({
             success: false,
             message: "Please provide new password and confirm new password"
         });
     }
 
-    if(newPassword !== confirmNewPassword){
+    if (newPassword !== confirmNewPassword) {
         return res.json({
             success: false,
             message: "Passwords do not match"
@@ -207,6 +210,31 @@ const resetPasswordController = async (req, res) => {
 }
 
 
+const reverificationController = async (req, res) => {
+    const { email } = req.body;
+    let existingUser = await User.findOne({ email: email });
+
+    if (!existingUser) {
+        return res.json({
+            success: false,
+            message: "invalid user"
+        });
+    }
+
+    let token = jwt.sign({
+        id: existingUser._id,
+        email: existingUser.email,
+        role: existingUser.role
+    }, process.env.JWT_SECRET, { expiresIn: '1d' })
+
+    verifyEmail(email, token);
+
+    res.json({
+        success: true,
+        message: "Verification email sent successfully"
+    });
+}
 
 
-module.exports = {registationController, verifyEmailController, logInController ,ForgotPasswordController,resetPasswordController};
+
+module.exports = { registationController, verifyEmailController, logInController, ForgotPasswordController, resetPasswordController, reverificationController };

@@ -21,9 +21,11 @@ app.get('/', (req, res) => {
 
 app.post('/registration', registationController);
 app.get('/verifyEmail/:token', verifyEmailController);
+app.post('/verifyEmail/:token', verifyEmailController);
 app.post('/forgotPassword', ForgotPasswordController);
 app.post('/login', logInController);
 app.get("/resetPassword/:token", resetPasswordController);
+app.post("/resetPassword/:token", resetPasswordController);
 
 // http://localhost:8000/category
 app.use("/category", categoryRouter)

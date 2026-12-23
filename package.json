@@ -1,0 +1,8 @@
+{
+  "name": "eco-bazar",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix Front-end run dev",
+    "build": "npm --prefix Front-end run build"
+  }
+}

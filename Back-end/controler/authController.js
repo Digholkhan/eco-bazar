@@ -1,10 +1,13 @@
+const User = require("../model/user");
 const { verifyEmail } = require("../utilis/emailSender");
 const {ForgotPasswordEmail} = require("../utilis/emailSender");
+const jwt = require("jsonwebtoken")
 
 const registationController = async (req, res) => {
-    const { name, email, password, confirmPassword } = req.body;
+    const { firstName,lastName, email, password, confirmPassword } = req.body;
+    console.log({ firstName,lastName, email, password, confirmPassword })
 
-    if (!name || !email || !password || !confirmPassword) {
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
         return res.json({
             success: false,
             message: "Please fill all the fields"
@@ -18,25 +21,27 @@ const registationController = async (req, res) => {
         });
     }
 
-    let existingUser = await new User({
-        name: name,
-        email: email,
-        password: password,
-        confirmPassword: confirmPassword
-    });
+    let existingUser = await User.findOne({email})
 
-    await existingUser.save();
+    if (existingUser) {
+        return res.json({
+            success: false,
+            message: "This user already exist"
+        });
+    }
 
-    res.json({
-        success: true,
-        message: "Registration successful"
-    });
+    const newUser = new User(req.body)
+    console.log(newUser)
 
-    let token = jwt.Sign({
-        id: user._id,
-        email: user.email,
-        role: user.role
+    await newUser.save();
+
+    let token = jwt.sign({
+        id: User._id,
+        email: User.email,
+        role: User.role
     }, process.env.JWT_SECRET, { expiresIn: '1d' })
+
+    console.log(token)
 
     res.json({
         success: true,
@@ -50,7 +55,8 @@ const registationController = async (req, res) => {
 
 const verifyEmailController = async (req, res) => {
     const { token } = req.params;
-    jwt.verify(token,  process.env.JWT_SECRET,async (err,decoded)=>{
+    console.log(token)
+    jwt.verify(token,  process.env.JWT_SECRET, async (err,decoded)=>{
         if(err){
             return res.json({
                 success: false,
@@ -61,15 +67,17 @@ const verifyEmailController = async (req, res) => {
             success: true,
             message: "Email verified successfully",
         });
+
         let userId = decoded.id;
         let existingUser = await User.findOne({userId : userId});
+
         if(!existingUser){
             return res.json({
                 success: false,
                 message: "User not found"
             });
         }
-        existingUser.isVerified = true;
+        existingUser.isverified = true;
         await existingUser.save();
 
         res.json({

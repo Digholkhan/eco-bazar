@@ -1,0 +1,30 @@
+export const PRODUCTS = [
+  { id: 'green-apple', name: 'Green Apple', category: 'Fresh Fruit', price: 14.99, oldPrice: 20.99, unit: '1 kg', rating: 4.8, image: '2099fb565ffbe623e9b927ae3be066c4f975d1fc' },
+  { id: 'indian-malta', name: 'Fresh Indian Malta', category: 'Fresh Fruit', price: 20, unit: '1 kg', rating: 4.7, image: '1dd3ec418cbaa44aa8d77ee4cc14c725f33e84b5' },
+  { id: 'green-lettuce', name: 'Green Lettuce', category: 'Fresh Vegetables', price: 9, unit: '1 head', rating: 4.6, image: '00607e421590d2f94a62a2213eb3378ad1aa1687' },
+  { id: 'eggplant', name: 'Eggplant', category: 'Fresh Vegetables', price: 34, unit: '1 kg', rating: 4.8, image: 'b2a483606891ccd65c5c15fa42de2429eafd19ee' },
+  { id: 'chinese-cabbage', name: 'Chinese Cabbage', category: 'Fresh Vegetables', price: 12, unit: '1 head', rating: 4.5, image: 'd4dc51bfa22b43ea08c25ba24d7d1308891b022e' },
+  { id: 'cauliflower', name: 'Fresh Cauliflower', category: 'Fresh Vegetables', price: 12, unit: '1 head', rating: 4.7, image: 'fde10b4906098017c0e42a55c431126a676d09ea' },
+  { id: 'red-chili', name: 'Red Chili', category: 'Fresh Vegetables', price: 12, unit: '250 g', rating: 4.6, image: 'b963aebdd76fcf5d782e5968c110d3a0c13e74ea' },
+  { id: 'corn', name: 'Corn', category: 'Fresh Vegetables', price: 12, unit: '2 pieces', rating: 4.8, image: 'e71ec1ab56641c653dec45f6e583b93973777294' },
+  { id: 'big-potatoes', name: 'Big Potatoes', category: 'Fresh Vegetables', price: 20, unit: '1 kg', rating: 4.7, image: '8a641b99aade1c6d813825d71e3b0fe5a361d969' },
+  { id: 'green-capsicum', name: 'Green Capsicum', category: 'Fresh Vegetables', price: 9, oldPrice: 20.99, unit: '500 g', rating: 4.6, image: 'cc70c1f63d810c5dc228a262f86fa0b09a4cbf2a' },
+  { id: 'red-tomato', name: 'Red Tomatoes', category: 'Fresh Vegetables', price: 9, oldPrice: 20.99, unit: '1 kg', rating: 4.8, image: '18ddbef2fb001d7822f7b5e149be302b40668326' },
+  { id: 'green-chili', name: 'Green Chili', category: 'Fresh Vegetables', price: 34, unit: '250 g', rating: 4.6, image: '12184afea65296f94f227305b1f0b55cfcb59ebe' },
+  { id: 'surjapur-mango', name: 'Surjapur Mango', category: 'Fresh Fruit', price: 34, unit: '1 kg', rating: 4.9, image: '61306ae1ce8e8c198c927fb609b31a99944a33a6' },
+];
+
+export const CATEGORIES = [
+  { name: 'Diabetic Food', image: 'b4d4360d9fe67bf490c0c5ea71486577566b9565' },
+  { name: 'Fresh Fruit', image: '55885282b88b0bbd35c42aace99ece1952e250fc' },
+  { name: 'Bread & Bakery', image: '13d3c9f1d9f23db6409a47be66fb32064fe2b55f' },
+  { name: 'Fresh Vegetables', image: '92465620da266325ec1257b3509c9dd5e05b8c28' },
+  { name: 'Baking Needs', image: 'af63ae133001dcbf42a0a66a2e4ad9384ab061f8' },
+  { name: 'Meat & Fish', image: 'ae826842882032bed767b3058568383972a6c692' },
+  { name: 'Cooking', image: '977aec8df31f935864e241e2b4c943bdc5ea' },
+  { name: 'Snacks', image: 'cff11c4e50f5c4e80dcae448da3e590d213c2096' },
+  { name: 'Beverages', image: '355d1d5d2f9d11c434de66cc7e31af9fba2bf3ac' },
+  { name: 'Dish Detergents', image: '5cf5e310d9edf4f6647cb6ff40200b118297bf8f' },
+  { name: 'Oil', image: '87341c0c28b529446ffe7fbca34cc6347ba41b79' },
+  { name: 'Beauty & Health', image: '70fea0063d5cd12b84553996e1fd6e05a52fda92' },
+];

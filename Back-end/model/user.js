@@ -26,43 +26,43 @@ const userSchema = new Schema({
         type: String,
         required: true,
     },
-    billingAddress: {
-        firstName: {
-            type: String,
-            required: true,
-            trim: true
-        },
-        lastName: {
-            type: String,
-            required: true,
-            trim: true
-        },
-        email: {
-            type: String,
-            required: true,
-            trim: true
-        },
-        phone: {
-            type: String,
-            required: true,
-        },
-        company: {
-            type: String,
-            required: true,
-        },
-        country: {
-            type: String,
-            required: true,
-        },
-        state: {
-            type: String,
-            required: true,
-        },
-        zipCode: {
-            type: String,
-            required: true,
-        },
-    },
+    // billingAddress: {
+    //     firstName: {
+    //         type: String,
+    //         required: true,
+    //         trim: true
+    //     },
+    //     lastName: {
+    //         type: String,
+    //         required: true,
+    //         trim: true
+    //     },
+    //     email: {
+    //         type: String,
+    //         required: true,
+    //         trim: true
+    //     },
+    //     phone: {
+    //         type: String,
+    //         required: true,
+    //     },
+    //     company: {
+    //         type: String,
+    //         required: true,
+    //     },
+    //     country: {
+    //         type: String,
+    //         required: true,
+    //     },
+    //     state: {
+    //         type: String,
+    //         required: true,
+    //     },
+    //     zipCode: {
+    //         type: String,
+    //         required: true,
+    //     },
+    // },
     role: {
         type: String,
         enum: ['user', 'admin','editor'],
@@ -74,8 +74,8 @@ const userSchema = new Schema({
     },
     status: {
         type: String,
-        enum: ['approved', 'restricted', 'blocked'],   
-        default: 'approved'
+        enum: ['panding','approved', 'restricted', 'blocked'],   
+        default: 'panding'
     }
 
 })
